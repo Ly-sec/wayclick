@@ -47,7 +47,10 @@ jobs:
           echo "VERSION=${TAG#v}" >> "$GITHUB_ENV"
 
       - name: Build packages
-        run: nfpm package -f packaging/nfpm.yaml -p deb -p rpm
+        run: |
+          nfpm package -f packaging/nfpm.yaml -p deb
+          nfpm package -f packaging/nfpm.yaml -p rpm
+          ls -la wayclick_*.deb wayclick-*.rpm
 
       - name: Upload packages to release
         uses: softprops/action-gh-release@v2
