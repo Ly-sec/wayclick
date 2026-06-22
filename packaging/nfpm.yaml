@@ -1,0 +1,35 @@
+# https://nfpm.goreleaser.com/configuration/
+name: wayclick
+arch: amd64
+platform: linux
+version: "${VERSION}"
+release: "1"
+section: utils
+priority: optional
+maintainer: Lysec
+description: |
+  Wayland auto clicker with a GTK4 GUI. Clicks are injected via /dev/uinput.
+homepage: https://github.com/Ly-sec/wayclick
+license: MIT
+
+depends:
+  - libgtk-4-1
+  - libwayland-client0
+  - libwayland-cursor0
+
+overrides:
+  rpm:
+    depends:
+      - gtk4
+      - wayland-client
+      - wayland-cursor
+
+contents:
+  - src: dist/usr/bin/wayclick
+    dst: /usr/bin/wayclick
+  - src: dist/usr/share/applications/io.github.lysec.wayclick.desktop
+    dst: /usr/share/applications/io.github.lysec.wayclick.desktop
+  - src: dist/usr/share/metainfo/io.github.lysec.wayclick.metainfo.xml
+    dst: /usr/share/metainfo/io.github.lysec.wayclick.metainfo.xml
+  - src: dist/usr/share/icons/hicolor/scalable/apps/io.github.lysec.wayclick.svg
+    dst: /usr/share/icons/hicolor/scalable/apps/io.github.lysec.wayclick.svg

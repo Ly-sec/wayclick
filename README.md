@@ -22,6 +22,31 @@ wayclick --get-pos        # print x,y
 wayclick --outputs        # list monitors
 ```
 
+## Install
+
+Pre-built packages are on the [releases page](https://github.com/Ly-sec/wayclick/releases).
+
+**Flatpak**
+
+```bash
+flatpak install --user io.github.lysec.wayclick.flatpak
+flatpak run io.github.lysec.wayclick
+```
+
+**Debian / Ubuntu**
+
+```bash
+sudo apt install ./wayclick_*_amd64.deb
+```
+
+**Fedora / RHEL**
+
+```bash
+sudo dnf install ./wayclick-*.x86_64.rpm
+```
+
+Your user must be in the `input` group (see Permissions below).
+
 ## Build
 
 Uses [just](https://github.com/casey/just) for common tasks:
@@ -57,20 +82,9 @@ meson compile -C build
 sudo meson install -C build
 ```
 
-## Flatpak
+## Flatpak (local build)
 
-Every [GitHub release](https://github.com/Ly-sec/wayclick/releases) includes an
-`io.github.lysec.wayclick.flatpak` bundle built automatically by CI.
-
-```bash
-flatpak install --user io.github.lysec.wayclick.flatpak
-flatpak run io.github.lysec.wayclick
-```
-
-The sandbox needs access to `/dev/uinput`; your host user must still be in the
-`input` group (see Permissions above).
-
-To build locally:
+To build the Flatpak bundle yourself:
 
 ```bash
 flatpak-builder --user --install --force-clean flatpak-build \

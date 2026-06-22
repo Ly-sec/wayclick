@@ -1,0 +1,53 @@
+name: Packages
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'Release tag to attach packages to (e.g. v0.1.0)'
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  deb-rpm:
+    name: Build .deb and .rpm
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y meson ninja-build pkg-config \
+            libgtk-4-dev libwayland-dev wayland-protocols
+
+      - name: Build and stage install
+        run: |
+          meson setup build --prefix=/usr
+          meson compile -C build
+          DESTDIR="${{ github.workspace }}/dist" meson install -C build
+
+      - name: Install nfpm
+        run: curl -fsSL https://nfpm.goreleaser.com/install.sh | sudo sh
+
+      - name: Set version from tag
+        run: |
+          TAG="${{ github.event.release.tag_name || inputs.release_tag }}"
+          echo "VERSION=${TAG#v}" >> "$GITHUB_ENV"
+
+      - name: Build packages
+        run: nfpm package -f packaging/nfpm.yaml -p deb -p rpm
+
+      - name: Upload packages to release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event.release.tag_name || inputs.release_tag }}
+          files: |
+            wayclick_*.deb
+            wayclick-*.rpm
