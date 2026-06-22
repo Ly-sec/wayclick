@@ -21,8 +21,10 @@ typedef struct {
     wayclick_pick *pick;
     guint pick_timer;
     guint state_timer;
+    guint watch_timer;
     int state_tries;
     bool stopping;
+    bool daemon_running;
 } AppWidgets;
 
 static const char *app_css =
@@ -159,7 +161,8 @@ static void set_status_label(AppWidgets *app, const char *text, const char *css_
 }
 
 static void refresh_status(AppWidgets *app) {
-    if (wc_daemon_is_running()) {
+    app->daemon_running = wc_daemon_is_running();
+    if (app->daemon_running) {
         pid_t pid = wc_daemon_pid();
         g_autofree char *text = g_strdup_printf("Running · pid %d", (int)pid);
         set_status_label(app, text, "success");
@@ -209,6 +212,29 @@ static void state_timer_start(AppWidgets *app, bool stopping) {
     state_timer_stop(app);
     app->stopping = stopping;
     app->state_timer = g_timeout_add(50, poll_daemon_state, app);
+}
+
+static gboolean watch_daemon_state(gpointer data) {
+    AppWidgets *app = data;
+    if (app->state_timer)
+        return G_SOURCE_CONTINUE;
+
+    bool running = wc_daemon_is_running();
+    if (running != app->daemon_running)
+        refresh_status(app);
+    return G_SOURCE_CONTINUE;
+}
+
+static void watch_timer_start(AppWidgets *app) {
+    if (!app->watch_timer)
+        app->watch_timer = g_timeout_add(500, watch_daemon_state, app);
+}
+
+static void watch_timer_stop(AppWidgets *app) {
+    if (app->watch_timer) {
+        g_source_remove(app->watch_timer);
+        app->watch_timer = 0;
+    }
 }
 
 static void on_switch_active(GObject *obj, GParamSpec *pspec, gpointer data) {
@@ -482,6 +508,7 @@ static void on_activate(GtkApplication *gapp, gpointer user_data) {
 
     write_widgets(app);
     refresh_status(app);
+    watch_timer_start(app);
     gtk_window_present(GTK_WINDOW(app->win));
 }
 
@@ -502,6 +529,7 @@ int wc_gui_run(int argc, char **argv) {
     }
     wayclick_wl_pick_position_cancel();
     state_timer_stop(app);
+    watch_timer_stop(app);
     g_object_unref(gapp);
     g_free(app);
     return status;
