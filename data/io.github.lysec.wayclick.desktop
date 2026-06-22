@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=wayclick
+Comment=Wayland auto clicker
+Exec=wayclick
+Icon=io.github.lysec.wayclick
+Terminal=false
+Categories=Utility;
+StartupNotify=true

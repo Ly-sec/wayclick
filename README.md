@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="data/icons/hicolor/scalable/apps/io.github.lysec.wayclick.svg" alt="wayclick logo" width="128">
+</p>
+
 # wayclick
 
 Auto clicker for Wayland with a GTK4 GUI. Clicks are injected via `/dev/uinput`, which works on any compositor when your user is in the `input` group.
@@ -51,6 +55,26 @@ Without `just`:
 meson setup build
 meson compile -C build
 sudo meson install -C build
+```
+
+## Flatpak
+
+Every [GitHub release](https://github.com/Ly-sec/wayclick/releases) includes an
+`io.github.lysec.wayclick.flatpak` bundle built automatically by CI.
+
+```bash
+flatpak install --user io.github.lysec.wayclick.flatpak
+flatpak run io.github.lysec.wayclick
+```
+
+The sandbox needs access to `/dev/uinput`; your host user must still be in the
+`input` group (see Permissions above).
+
+To build locally:
+
+```bash
+flatpak-builder --user --install --force-clean flatpak-build \
+  flatpak/io.github.lysec.wayclick.yml --install-deps-from=flathub
 ```
 
 ## Permissions

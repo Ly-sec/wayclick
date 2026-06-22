@@ -518,7 +518,7 @@ int wc_gui_run(int argc, char **argv) {
     AppWidgets *app = g_new0(AppWidgets, 1);
     wc_config_defaults(&app->cfg);
 
-    GtkApplication *gapp = gtk_application_new("io.github.wayclick", G_APPLICATION_DEFAULT_FLAGS);
+    GtkApplication *gapp = gtk_application_new("io.github.lysec.wayclick", G_APPLICATION_DEFAULT_FLAGS);
     g_object_set_data(G_OBJECT(gapp), "app", app);
     g_signal_connect(gapp, "activate", G_CALLBACK(on_activate), NULL);
     int status = g_application_run(G_APPLICATION(gapp), argc, argv);

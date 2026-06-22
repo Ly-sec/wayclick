@@ -65,6 +65,21 @@ src = files(
   'src/wl/wayclick_wl.c',
 ) + wl_sources
 
+app_id = 'io.github.lysec.wayclick'
+
+install_data(
+  'data/' + app_id + '.desktop',
+  install_dir: get_option('datadir') / 'applications',
+)
+install_data(
+  'data/' + app_id + '.metainfo.xml',
+  install_dir: get_option('datadir') / 'metainfo',
+)
+install_subdir(
+  'data/icons/hicolor',
+  install_dir: get_option('datadir') / 'icons',
+)
+
 executable(
   'wayclick',
   src + wl_generated,

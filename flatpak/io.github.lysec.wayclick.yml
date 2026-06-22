@@ -1,0 +1,20 @@
+app-id: io.github.lysec.wayclick
+runtime: org.gnome.Platform
+runtime-version: '48'
+sdk: org.gnome.Sdk
+command: wayclick
+
+finish-args:
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=all
+
+modules:
+  - name: wayclick
+    buildsystem: meson
+    config-opts:
+      - -Dprefix=/app
+    sources:
+      - type: dir
+        path: ..

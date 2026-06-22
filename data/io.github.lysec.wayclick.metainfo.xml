@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.lysec.wayclick</id>
+  <name>wayclick</name>
+  <summary>Wayland auto clicker</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <description>
+    <p>
+      Auto clicker for Wayland with a GTK4 GUI. Clicks are injected via
+      <code>/dev/uinput</code>, which works on any compositor when your user is
+      in the <code>input</code> group.
+    </p>
+    <p>
+      Screen layout and cursor position use Wayland protocols directly. Global
+      hotkeys are not available on Wayland; use the CLI for background control.
+    </p>
+  </description>
+  <launchable type="desktop-id">io.github.lysec.wayclick.desktop</launchable>
+  <url type="homepage">https://github.com/Ly-sec/wayclick</url>
+  <url type="bugtracker">https://github.com/Ly-sec/wayclick/issues</url>
+  <url type="vcs-browser">https://github.com/Ly-sec/wayclick</url>
+  <developer_name>Lysec</developer_name>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.1.0" date="2026-06-22">
+      <description>
+        <p>Initial release.</p>
+      </description>
+    </release>
+  </releases>
+</component>
