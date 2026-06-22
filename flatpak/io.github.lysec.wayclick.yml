@@ -13,8 +13,6 @@ finish-args:
 modules:
   - name: wayclick
     buildsystem: meson
-    config-opts:
-      - -Dprefix=/app
     sources:
       - type: dir
         path: ..
