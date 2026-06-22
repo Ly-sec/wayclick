@@ -18,23 +18,39 @@ wayclick --get-pos        # print x,y
 wayclick --outputs        # list monitors
 ```
 
-## Build (Nix)
+## Build
+
+Uses [just](https://github.com/casey/just) for common tasks:
+
+```bash
+just build              # configure and compile
+just run                # build, then run the binary
+sudo just install       # build, then install to $prefix (usually /usr/local)
+```
+
+### Nix
 
 ```bash
 nix develop
-meson setup build
-meson compile -C build
-./build/wayclick
+just build
+just run
 ```
 
-## Build (other distros)
+### Other distros
 
-Dependencies: `gtk4`, `wayland`, `wayland-protocols`, `meson`, `ninja`, `pkg-config`, GCC.
+Dependencies: `gtk4`, `wayland`, `wayland-protocols`, `meson`, `ninja`, `pkg-config`, `gcc`, `just`.
+
+```bash
+just build
+sudo just install
+```
+
+Without `just`:
 
 ```bash
 meson setup build
 meson compile -C build
-sudo meson install -C build   # optional
+sudo meson install -C build
 ```
 
 ## Permissions
